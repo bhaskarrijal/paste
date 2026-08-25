@@ -85,6 +85,11 @@ class Paste_Image_Uploader {
             wp_send_json_error( __( 'Security check failed.', 'paste-image-uploader' ) );
         }
         
+        // Verify user has permission to upload files
+        if ( ! current_user_can( 'upload_files' ) ) {
+            wp_send_json_error( __( 'Insufficient permissions.', 'paste-image-uploader' ) );
+        }
+
         $options = get_option( 'paste_image_uploader_options', [] );
         // only block if explicitly disabled
         if ( isset( $options['enable_paste_upload'] ) && ! $options['enable_paste_upload'] ) {
